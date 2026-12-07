@@ -1,0 +1,11 @@
+# GaugeGuard core runtime and evaluation dependencies (Python >= 3.10)
+torch>=2.4.0
+torchvision>=0.19.0
+transformers>=4.45.0
+datasets>=3.0.0
+peft>=0.13.0
+accelerate>=1.0.0
+numpy>=1.26.0
+scipy>=1.13.0
+cryptography>=43.0.0
+pillow>=10.4.0

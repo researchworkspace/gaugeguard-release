@@ -1,0 +1,93 @@
+"""GaugeGuard: Securing Decentralized Heterogeneous-Rank LoRA Fine-Tuning Against Poisoning and Free-Riding."""
+
+from .aggregation import (
+    aggregate_gauge_aware_lora,
+    apply_local_dp_to_adapter,
+    calibrate_analytic_gaussian_sigma,
+    compute_phase5_robust_weights,
+)
+from .bilateral_sketch import (
+    BilateralSketcher,
+    Stage1AuditResult,
+    geometric_median,
+    run_stage1_exact_factored_audit,
+    run_stage1_forensic_audit,
+    sketch_cosine,
+    sketch_distance,
+    sketch_norm,
+    sketch_vector,
+)
+from .lora_ops import (
+    AdapterDict,
+    adapter_effective_frobenius_norm_sq,
+    adapter_effective_inner_product,
+    apply_dense_rank_lift,
+    apply_gauge_transform,
+    canonical_qr_rebalance,
+    clone_adapter,
+    compute_commitment,
+    effective_delta,
+    exact_effective_cosine,
+    exact_effective_distance,
+    sample_invertible_matrix,
+)
+from .protocol_econ import (
+    EconSimConfig,
+    gini_coefficient,
+    nakamoto_coefficient,
+    run_economic_and_sortition_sim,
+)
+from .utility_audit import (
+    ValidatorProbeCache,
+    apply_stage2_optimistic_dispute,
+    apply_vrf_spot_audit_from_exact,
+    capture_single_pass_probe,
+    score_adapter_exact_forward,
+    score_adapter_first_order,
+    select_stage2_convergence_aware,
+    trimmed_median_abs_committee,
+    trimmed_median_committee,
+)
+
+__version__ = "1.0.0"
+
+__all__ = [
+    "AdapterDict",
+    "BilateralSketcher",
+    "EconSimConfig",
+    "Stage1AuditResult",
+    "ValidatorProbeCache",
+    "adapter_effective_frobenius_norm_sq",
+    "adapter_effective_inner_product",
+    "aggregate_gauge_aware_lora",
+    "apply_dense_rank_lift",
+    "apply_gauge_transform",
+    "apply_local_dp_to_adapter",
+    "apply_stage2_optimistic_dispute",
+    "apply_vrf_spot_audit_from_exact",
+    "calibrate_analytic_gaussian_sigma",
+    "canonical_qr_rebalance",
+    "capture_single_pass_probe",
+    "clone_adapter",
+    "compute_commitment",
+    "compute_phase5_robust_weights",
+    "effective_delta",
+    "exact_effective_cosine",
+    "exact_effective_distance",
+    "geometric_median",
+    "gini_coefficient",
+    "nakamoto_coefficient",
+    "run_economic_and_sortition_sim",
+    "run_stage1_exact_factored_audit",
+    "run_stage1_forensic_audit",
+    "sample_invertible_matrix",
+    "score_adapter_exact_forward",
+    "score_adapter_first_order",
+    "select_stage2_convergence_aware",
+    "sketch_cosine",
+    "sketch_distance",
+    "sketch_norm",
+    "sketch_vector",
+    "trimmed_median_abs_committee",
+    "trimmed_median_committee",
+]

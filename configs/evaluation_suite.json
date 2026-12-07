@@ -1,0 +1,113 @@
+{
+  "version": "1.0.0",
+  "frozen": true,
+  "description": "Unified held-out multi-architecture evaluation suite for GaugeGuard (Qwen2.5-7B / AG News, Qwen2.5-3B / Emotion, ViT-B/16 / CIFAR-100, and isolated systems scaling benchmarks).",
+  "hyperparameters_file": "configs/frozen_hyperparameters.json",
+  "qwen7b_primary_shards": [
+    {
+      "shard_id": 0,
+      "kind": "qwen7b_primary",
+      "model": "Qwen/Qwen2.5-7B",
+      "dataset": "fancyzhx/ag_news",
+      "alpha": 0.5,
+      "seed": 10042,
+      "run_15rnd": true
+    },
+    {
+      "shard_id": 1,
+      "kind": "qwen7b_primary",
+      "model": "Qwen/Qwen2.5-7B",
+      "dataset": "fancyzhx/ag_news",
+      "alpha": 0.5,
+      "seed": 11042,
+      "run_15rnd": true
+    },
+    {
+      "shard_id": 2,
+      "kind": "qwen7b_primary",
+      "model": "Qwen/Qwen2.5-7B",
+      "dataset": "fancyzhx/ag_news",
+      "alpha": 0.5,
+      "seed": 12042,
+      "run_15rnd": true
+    },
+    {
+      "shard_id": 3,
+      "kind": "qwen7b_primary",
+      "model": "Qwen/Qwen2.5-7B",
+      "dataset": "fancyzhx/ag_news",
+      "alpha": 0.5,
+      "seed": 13042,
+      "run_15rnd": false
+    },
+    {
+      "shard_id": 4,
+      "kind": "qwen7b_primary",
+      "model": "Qwen/Qwen2.5-7B",
+      "dataset": "fancyzhx/ag_news",
+      "alpha": 0.5,
+      "seed": 14042,
+      "run_15rnd": false
+    }
+  ],
+  "vrf_frontier_and_transfer_shards": [
+    {
+      "shard_id": 0,
+      "kind": "qwen7b_vrf_and_15rnd",
+      "model": "Qwen/Qwen2.5-7B",
+      "dataset": "fancyzhx/ag_news",
+      "alpha": 0.5,
+      "track_15rnd_seeds": [13042],
+      "vrf_wb_seeds": [10042, 11042, 13042]
+    },
+    {
+      "shard_id": 1,
+      "kind": "qwen7b_vrf_and_15rnd",
+      "model": "Qwen/Qwen2.5-7B",
+      "dataset": "fancyzhx/ag_news",
+      "alpha": 0.5,
+      "track_15rnd_seeds": [14042],
+      "vrf_wb_seeds": [12042, 14042]
+    },
+    {
+      "shard_id": 2,
+      "kind": "vit_transfer",
+      "model": "google/vit-base-patch16-224",
+      "dataset": "uoft-cs/cifar100",
+      "alpha": 0.5,
+      "seeds": [10042, 11042, 12042, 13042, 14042],
+      "mr_seeds": [10042, 11042, 12042],
+      "n_rounds": 10
+    },
+    {
+      "shard_id": 3,
+      "kind": "vit_transfer",
+      "model": "google/vit-base-patch16-224",
+      "dataset": "uoft-cs/cifar100",
+      "alpha": 0.1,
+      "seeds": [10042, 11042, 12042, 13042, 14042],
+      "mr_seeds": [10042, 11042, 12042],
+      "n_rounds": 10
+    },
+    {
+      "shard_id": 4,
+      "kind": "qwen3b_transfer",
+      "model": "Qwen/Qwen2.5-3B",
+      "dataset": "dair-ai/emotion",
+      "alpha": 0.5,
+      "seeds": [10042, 11042, 12042]
+    }
+  ],
+  "systems_benchmark_shards": [
+    {
+      "shard_id": 0,
+      "model": "Qwen/Qwen2.5-7B",
+      "description": "Qwen2.5-7B Stage-1 Exact-vs-Sketch scaling/distortion, Stage-2 O(1)-vs-FLock scaling, SHA-256 commit, Ed25519 VRF"
+    },
+    {
+      "shard_id": 1,
+      "model": "Qwen/Qwen2.5-3B",
+      "description": "Qwen2.5-3B Stage-1 Exact-vs-Sketch scaling/distortion, Stage-2 O(1)-vs-FLock scaling, SHA-256 commit, Ed25519 VRF"
+    }
+  ]
+}
